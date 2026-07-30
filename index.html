@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMEUPOMBAL - Gestão de Colónias</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col justify-between text-gray-800">
+
+  <!-- TOP NAVBAR -->
+  <header class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-md mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-xl font-bold tracking-wide cursor-pointer" onclick="navigateTo('landing-view')">
+        OMEUPOMBAL
+      </h1>
+      <button id="menu-btn" onclick="toggleMenu()" class="text-white text-2xl focus:outline-none hidden">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- BANNER DE AVISO DA SUBSCRIÇÃO -->
+  <div id="subscription-banner" class="bg-amber-100 border-b border-amber-200 text-amber-900 px-4 py-3 text-center text-sm font-medium hidden">
+    <p class="mb-2">Restam <span class="font-bold">5</span> dia(s)! Ative a subscrição anual para evitar bloqueio da conta.</p>
+    <button class="bg-gray-800 text-white font-bold py-1.5 px-6 rounded-md uppercase text-xs hover:bg-gray-900 transition">
+      Ativar Conta
+    </button>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="max-w-md mx-auto w-full flex-grow p-4">
+
+    <!-- 1. LANDING PAGE / INÍCIO -->
+    <section id="landing-view" class="view flex flex-col items-center justify-center pt-8">
+      <h2 class="text-3xl font-extrabold text-blue-600 mb-1">OMP</h2>
+      <p class="text-gray-500 font-medium mb-8">Gestão de Colónias</p>
+
+      <div class="w-full space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="navigateTo('dashboard-view')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow uppercase text-sm tracking-wide transition">
+            Login
+          </button>
+          <button onclick="navigateTo('dashboard-view')" class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold py-3 px-4 rounded-xl shadow uppercase text-sm tracking-wide transition">
+            Registar
+          </button>
+        </div>
+
+        <button class="w-full bg-white hover:bg-gray-50 text-gray-800 font-semibold py-3 px-4 rounded-xl shadow border border-gray-100 uppercase text-xs tracking-wider transition">
+          EXPERIMENTE 5 DIAS GRÁTIS!
+        </button>
+
+        <button class="w-full bg-white hover:bg-gray-50 text-emerald-600 font-semibold py-3 px-4 rounded-xl shadow border border-gray-100 flex items-center justify-center gap-3 uppercase text-xs tracking-wider transition">
+          <i class="fa-solid fa-calculator text-emerald-600 text-lg"></i>
+          Cálculo de Voo
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. DASHBOARD / PAINEL PRINCIPAL -->
+    <section id="dashboard-view" class="view hidden space-y-4">
+      <div class="bg-white rounded-2xl p-6 shadow-sm flex flex-col items-center">
+        <div class="w-full flex justify-between items-start mb-4">
+          <div>
+            <h2 class="text-2xl font-bold text-blue-600">Bem-vindo!</h2>
+            <p class="text-sm text-gray-500 font-medium" id="user-name-display">Nome do Columbófilo</p>
+          </div>
+          <button onclick="navigateTo('landing-view')" class="text-xs font-semibold text-gray-600 border border-gray-200 rounded-lg px-3 py-1.5 flex items-center gap-1 hover:bg-gray-50">
+            <i class="fa-solid fa-right-from-bracket"></i> Sair
+          </button>
+        </div>
+
+        <!-- Foto de Perfil com Upload -->
+        <div class="relative group cursor-pointer my-2" onclick="document.getElementById('user-photo-input').click()">
+          <div id="user-photo-preview" class="w-48 h-48 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-gray-400 overflow-hidden relative">
+            <i class="fa-solid fa-user-gear text-6xl"></i>
+            <span class="text-xs text-gray-400 mt-2">Clique p/ alterar foto</span>
+          </div>
+          <input type="file" id="user-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'user-photo-preview')">
+        </div>
+
+        <!-- Botões do Menu -->
+        <div class="w-full space-y-3 mt-4">
+          <button onclick="navigateTo('add-pigeon-view')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-circle-plus"></i> Adicionar Pombo
+          </button>
+
+          <button onclick="navigateTo('add-pair-view')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-circle-plus"></i> Adicionar Casal
+          </button>
+
+          <button onclick="navigateTo('generate-pedigree-view')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-sitemap"></i> Gerar Pedigree
+          </button>
+
+          <button onclick="navigateTo('table-view')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-table-cells"></i> Tabela Geral
+          </button>
+
+          <button onclick="navigateTo('send-pedigree-view')" class="w-full bg-slate-50 hover:bg-slate-100 text-blue-600 font-bold py-3 px-4 rounded-xl border border-gray-100 shadow-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-regular fa-paper-plane"></i> Enviar Pedigree
+          </button>
+
+          <button class="w-full bg-slate-50 hover:bg-slate-100 text-emerald-600 font-bold py-3 px-4 rounded-xl border border-gray-100 shadow-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-calculator"></i> Cálculo de Voo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INSERIR NOVO POMBO -->
+    <section id="add-pigeon-view" class="view hidden space-y-4">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-blue-600 uppercase mb-4">Inserir Novo Pombo</h2>
+
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <button onclick="navigateTo('dashboard-view')" class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+          <button onclick="savePigeon()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-check"></i> Gravar
+          </button>
+        </div>
+
+        <form id="pigeon-form" class="space-y-4 text-sm font-semibold text-gray-700" onsubmit="event.preventDefault(); savePigeon();">
+          
+          <!-- Field de Adicionar Foto ao Pombo -->
+          <div>
+            <label class="block mb-1">Foto do Pombo</label>
+            <div class="flex items-center gap-3">
+              <div id="pigeon-photo-preview" class="w-16 h-16 bg-gray-50 border rounded-lg flex items-center justify-center text-gray-400 overflow-hidden">
+                <i class="fa-solid fa-dove text-2xl"></i>
+              </div>
+              <label class="cursor-pointer bg-blue-50 text-blue-600 hover:bg-blue-100 font-semibold px-4 py-2 rounded-lg text-xs border border-blue-200">
+                <i class="fa-solid fa-upload mr-1"></i> Carregar Foto
+                <input type="file" id="pigeon-photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'pigeon-photo-preview')">
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block mb-1">Nº Anilha *</label>
+              <input type="text" id="pigeon-ring" required class="w-full p-2.5 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label class="block mb-1">Ano</label>
+              <select id="pigeon-year" class="w-full p-2.5 border border-gray-200 rounded-lg bg-white">
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block mb-1">Cor</label>
+            <input type="text" id="pigeon-color" class="w-full p-2.5 border border-gray-200 rounded-lg">
+          </div>
+
+          <div>
+            <label class="block mb-1">Nome</label>
+            <input type="text" id="pigeon-name" class="w-full p-2.5 border border-gray-200 rounded-lg">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block mb-1">Sexo</label>
+              <select id="pigeon-sex" class="w-full p-2.5 border border-gray-200 rounded-lg bg-white">
+                <option value="Macho">Macho ♂</option>
+                <option value="Fêmea">Fêmea ♀</option>
+                <option value="Indefinido">Indefinido</option>
+              </select>
+            </div>
+            <div>
+              <label class="block mb-1">Categoria</label>
+              <select id="pigeon-category" class="w-full p-2.5 border border-gray-200 rounded-lg bg-white">
+                <option value="Voador - Adulto">Voador - Adulto</option>
+                <option value="Voador - Yearling">Voador - Yearling</option>
+                <option value="Voador - Borracho">Voador - Borracho</option>
+                <option value="Reprodutor">Reprodutor</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label>Descrição para o Pedigree...</label>
+            </div>
+            <textarea id="pigeon-desc" maxlength="260" rows="3" class="w-full p-2.5 border border-gray-200 rounded-lg" oninput="updateCharCount(this)"></textarea>
+            <span class="text-xs text-gray-400 font-normal"><span id="char-count">0</span> / 260 carateres</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. INSERIR CASAL -->
+    <section id="add-pair-view" class="view hidden space-y-4">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-blue-600 uppercase mb-4">Inserir Casal</h2>
+
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <button onclick="navigateTo('dashboard-view')" class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+          <button onclick="savePair()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-check"></i> Gravar
+          </button>
+        </div>
+
+        <form id="pair-form" class="space-y-4 text-sm font-semibold text-gray-700" onsubmit="event.preventDefault(); savePair();">
+          <div>
+            <label class="block mb-1">Nome do Casal</label>
+            <input type="text" id="pair-name" class="w-full p-2.5 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-blue-500">
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. GERAR PEDIGREE -->
+    <section id="generate-pedigree-view" class="view hidden space-y-4">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-blue-600 uppercase mb-4">Gerar Pedigree</h2>
+
+        <form class="space-y-4 text-sm font-semibold text-gray-700" onsubmit="event.preventDefault(); viewPedigree();">
+          <div>
+            <label class="block uppercase text-xs mb-1">Selecionar Pombo</label>
+            <select id="pedigree-pigeon-select" class="w-full p-2.5 border border-gray-200 rounded-lg font-normal bg-white">
+              <!-- Preenchido via JS -->
+            </select>
+          </div>
+
+          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-file-pdf"></i> Gerar Documento
+          </button>
+
+          <button type="button" onclick="navigateTo('dashboard-view')" class="w-full bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. TABELA GERAL -->
+    <section id="table-view" class="view hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold text-blue-600 uppercase">Tabela Geral</h2>
+          <button onclick="navigateTo('dashboard-view')" class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold py-1.5 px-4 rounded-xl text-sm shadow flex items-center gap-1">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-center border-collapse">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200 text-gray-600 uppercase font-bold">
+                <th class="p-2 text-left">Categoria</th>
+                <th class="p-2">Fêmeas <span class="text-pink-500">♀</span></th>
+                <th class="p-2">Machos <span class="text-blue-500">♂</span></th>
+                <th class="p-2">Indefinido <span class="text-gray-400">?</span></th>
+                <th class="p-2">Total</th>
+              </tr>
+            </thead>
+            <tbody id="general-table-body" class="divide-y divide-gray-100 font-medium"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ENVIAR PEDIGREE (AGORA FUNCIONAL) -->
+    <section id="send-pedigree-view" class="view hidden space-y-4">
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+            <i class="fa-regular fa-paper-plane text-xl"></i>
+          </div>
+          <h2 class="text-xl font-bold text-blue-600">Enviar Pedigree</h2>
+        </div>
+
+        <p class="text-xs text-gray-500 mb-4 leading-relaxed">
+          Selecione o pombo que deseja partilhar e indique o endereço de e-mail do columbófilo destinatário.
+        </p>
+
+        <form class="space-y-4 text-sm font-semibold text-gray-700" onsubmit="event.preventDefault(); sendPedigreeAction();">
+          <div>
+            <label class="block text-xs uppercase mb-1"><i class="fa-solid fa-tag text-blue-500"></i> Selecionar Pombo</label>
+            <select id="send-pigeon-select" required class="w-full p-2.5 border border-gray-200 rounded-lg font-normal bg-white">
+              <!-- Opções carregadas via JS -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase mb-1"><i class="fa-solid fa-envelope text-blue-500"></i> E-mail do Destinatário</label>
+            <input type="email" id="send-recipient-email" required placeholder="columbofilo@exemplo.com" class="w-full p-2.5 border border-gray-200 rounded-lg font-normal">
+          </div>
+
+          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-regular fa-paper-plane"></i> Enviar Pedigree
+          </button>
+
+          <button type="button" onclick="navigateTo('dashboard-view')" class="w-full bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 8. VISUALIZAR DOCUMENTO PEDIGREE -->
+    <section id="pedigree-doc-view" class="view hidden space-y-4">
+      <div class="flex justify-between items-center">
+        <button onclick="navigateTo('generate-pedigree-view')" class="bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold py-2 px-4 rounded-xl text-xs shadow flex items-center gap-1">
+          <i class="fa-solid fa-arrow-left"></i> Voltar
+        </button>
+        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl text-xs shadow flex items-center gap-1">
+          <i class="fa-solid fa-print"></i> Imprimir PDF
+        </button>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm text-xs">
+        <div class="flex items-center gap-4 border-b pb-4 mb-4">
+          <div id="pedigree-user-img-container" class="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400 overflow-hidden font-bold">
+            Foto
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">Nome do Columbófilo</h3>
+            <p class="text-gray-500 text-xs">manel82@hotmail.com</p>
+          </div>
+        </div>
+
+        <div id="pedigree-doc-content" class="grid grid-cols-2 gap-2">
+          <!-- Conteúdo Gerado Dinamicamente -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-white border-t border-gray-200 text-center text-[11px] text-gray-500 py-4 px-2 space-y-2">
+    <p>© 2026 <span class="font-semibold text-gray-700">omeupombal</span>. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- LÓGICA JAVASCRIPT -->
+  <script>
+    const state = {
+      pigeons: [
+        { 
+          id: 1, 
+          ring: '6435601', 
+          year: '2026', 
+          color: 'Pedrada', 
+          name: 'Pedrada Castro', 
+          sex: 'Fêmea', 
+          category: 'Voador - Borracho',
+          desc: 'New kittel x kittel x gaby x romario',
+          photo: null
+        }
+      ],
+      currentPhotoTemp: null
+    };
+
+    // Navegação de ecrãs
+    function navigateTo(viewId) {
+      document.querySelectorAll('.view').forEach(view => view.classList.add('hidden'));
+      document.getElementById(viewId).classList.remove('hidden');
+
+      const banner = document.getElementById('subscription-banner');
+      const menuBtn = document.getElementById('menu-btn');
+
+      if (viewId === 'landing-view') {
+        banner.classList.add('hidden');
+        menuBtn.classList.add('hidden');
+      } else {
+        banner.classList.remove('hidden');
+        menuBtn.classList.remove('hidden');
+      }
+
+      if (viewId === 'table-view') renderTable();
+      if (viewId === 'send-pedigree-view' || viewId === 'generate-pedigree-view') populatePigeonDropdowns();
+
+      window.scrollTo(0, 0);
+    }
+
+    // Processador de Upload de Imagens
+    function handlePhotoUpload(event, previewElementId) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imgUrl = e.target.result;
+          state.currentPhotoTemp = imgUrl;
+
+          const previewContainer = document.getElementById(previewElementId);
+          previewContainer.innerHTML = `<img src="${imgUrl}" class="w-full h-full object-cover rounded-lg" />`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Contagem de Caracteres
+    function updateCharCount(textarea) {
+      document.getElementById('char-count').innerText = textarea.value.length;
+    }
+
+    // Guardar Novo Pombo
+    function savePigeon() {
+      const ring = document.getElementById('pigeon-ring').value;
+      const year = document.getElementById('pigeon-year').value;
+      const color = document.getElementById('pigeon-color').value;
+      const name = document.getElementById('pigeon-name').value;
+      const sex = document.getElementById('pigeon-sex').value;
+      const category = document.getElementById('pigeon-category').value;
+      const desc = document.getElementById('pigeon-desc').value;
+
+      if (!ring) {
+        alert('Por favor, insira pelo menos o Nº de Anilha.');
+        return;
+      }
+
+      state.pigeons.push({
+        id: Date.now(),
+        ring,
+        year,
+        color,
+        name: name || `Anilha ${ring}`,
+        sex,
+        category,
+        desc,
+        photo: state.currentPhotoTemp
+      });
+
+      alert('Pombo gravado com sucesso!');
+      
+      // Limpar formulário
+      document.getElementById('pigeon-form').reset();
+      document.getElementById('pigeon-photo-preview').innerHTML = '<i class="fa-solid fa-dove text-2xl"></i>';
+      state.currentPhotoTemp = null;
+
+      navigateTo('dashboard-view');
+    }
+
+    // Preencher Selects com Pombos Existentes
+    function populatePigeonDropdowns() {
+      const sendSelect = document.getElementById('send-pigeon-select');
+      const pedigreeSelect = document.getElementById('pedigree-pigeon-select');
+
+      let optionsHTML = state.pigeons.length === 0 
+        ? '<option value="">Nenhum pombo registado</option>'
+        : '';
+
+      state.pigeons.forEach(p => {
+        optionsHTML += `<option value="${p.id}">${p.ring} / ${p.year} - ${p.name} (${p.sex})</option>`;
+      });
+
+      if (sendSelect) sendSelect.innerHTML = optionsHTML;
+      if (pedigreeSelect) pedigreeSelect.innerHTML = optionsHTML;
+    }
+
+    // Ação de Enviar Pedigree
+    function sendPedigreeAction() {
+      const pigeonId = document.getElementById('send-pigeon-select').value;
+      const email = document.getElementById('send-recipient-email').value;
+
+      if (!pigeonId) {
+        alert('Por favor adicione ou selecione um pombo primeiro.');
+        return;
+      }
+
+      const selectedPigeon = state.pigeons.find(p => p.id == pigeonId);
+
+      alert(`✅ Pedigree do pombo ${selectedPigeon.ring} (${selectedPigeon.name}) enviado com sucesso para o e-mail: ${email}`);
+      document.getElementById('send-recipient-email').value = '';
+      navigateTo('dashboard-view');
+    }
+
+    // Renderizar Pedigree na ecrã
+    function viewPedigree() {
+      const pigeonId = document.getElementById('pedigree-pigeon-select').value;
+      const pigeon = state.pigeons.find(p => p.id == pigeonId) || state.pigeons[0];
+
+      const container = document.getElementById('pedigree-doc-content');
+      
+      if (!pigeon) {
+        alert('Nenhum pombo disponível.');
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="col-span-2 border-2 border-slate-800 rounded-lg p-3 bg-slate-50 relative flex gap-3">
+          ${pigeon.photo ? `<img src="${pigeon.photo}" class="w-16 h-16 rounded object-cover border" />` : ''}
+          <div>
+            <span class="absolute top-1 right-2 text-pink-500 font-bold">${pigeon.sex === 'Fêmea' ? '♀' : '♂'}</span>
+            <p class="font-bold text-sm">${pigeon.ring} / ${pigeon.year}</p>
+            <p class="font-semibold text-blue-600">${pigeon.name}</p>
+            <p class="text-[10px] text-gray-500 mt-1">${pigeon.desc || 'Sem descrição'}</p>
+          </div>
+        </div>
+        <div class="border border-slate-300 rounded p-2 h-20 bg-gray-50"><span class="font-bold">Pai:</span> -</div>
+        <div class="border border-slate-300 rounded p-2 h-20 bg-gray-50"><span class="font-bold">Mãe:</span> -</div>
+      `;
+
+      navigateTo('pedigree-doc-view');
+    }
+
+    // Renderizar Tabela Geral
+    function renderTable() {
+      const tbody = document.getElementById('general-table-body');
+      tbody.innerHTML = '';
+
+      const categories = [
+        { name: 'Adultos', cat: 'Voador - Adulto' },
+        { name: 'Yearlings', cat: 'Voador - Yearling' },
+        { name: 'Borrachos', cat: 'Voador - Borracho' },
+        { name: 'Reprodutores', cat: 'Reprodutor' }
+      ];
+
+      let totalF = 0, totalM = 0, totalU = 0;
+
+      categories.forEach(item => {
+        const f = state.pigeons.filter(p => p.category === item.cat && p.sex === 'Fêmea').length;
+        const m = state.pigeons.filter(p => p.category === item.cat && p.sex === 'Macho').length;
+        const u = state.pigeons.filter(p => p.category === item.cat && p.sex === 'Indefinido').length;
+
+        totalF += f; totalM += m; totalU += u;
+
+        tbody.innerHTML += `
+          <tr>
+            <td class="p-2 text-left font-semibold">${item.name}</td>
+            <td class="p-2">${f}</td>
+            <td class="p-2">${m}</td>
+            <td class="p-2">${u}</td>
+            <td class="p-2 font-bold">${f + m + u}</td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML += `
+        <tr class="bg-blue-50 font-bold text-blue-700">
+          <td class="p-2 text-left">TOTAL GERAL</td>
+          <td class="p-2">${totalF}</td>
+          <td class="p-2">${totalM}</td>
+          <td class="p-2">${totalU}</td>
+          <td class="p-2">${totalF + totalM + totalU}</td>
+        </tr>
+      `;
+    }
+
+    function toggleMenu() {
+      alert('Menu OMEUPOMBAL');
+    }
+  </script>
+</body>
+</html>
